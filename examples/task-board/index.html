@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SIC task board (read-only)</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>SIC task board</h1>
+  <p class="meta">
+    Contract <a id="contract" target="_blank" rel="noopener"></a> on Base mainnet
+    &middot; version <span id="version">…</span> &middot; fee <span id="fee">…</span>
+    &middot; <span id="updated"></span>
+  </p>
+</header>
+
+<main>
+  <section class="controls">
+    <label for="status">Status</label>
+    <select id="status"><option value="all">All</option></select>
+    <button id="refresh" type="button">Refresh</button>
+    <span id="summary"></span>
+  </section>
+
+  <div id="error" class="error" hidden></div>
+  <div id="loading" class="loading">Reading the contract…</div>
+
+  <table id="tasks" hidden>
+    <thead>
+      <tr>
+        <th>Task</th><th>Status</th><th>Amount</th><th>Deadline</th>
+        <th>Poster</th><th>Worker</th><th>Spec hash</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</main>
+
+<footer>
+  <p>Read-only: no wallet, no keys, no backend. Data comes from a public Base RPC.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
